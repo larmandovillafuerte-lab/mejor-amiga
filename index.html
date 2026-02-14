@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi mejor amiga 💛</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+overflow:hidden;
+font-family:Arial, sans-serif;
+background:black;
+}
+
+/* pantalla inicio */
+
+#inicio{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+color:white;
+}
+
+/* botón */
+
+button{
+padding:15px 40px;
+font-size:22px;
+border:none;
+border-radius:10px;
+background:hotpink;
+color:white;
+cursor:pointer;
+}
+
+/* carta */
+
+#carta{
+display:none;
+position:fixed;
+width:100%;
+height:100%;
+background:linear-gradient(#ff9a9e,#fecfef);
+padding:40px;
+box-sizing:border-box;
+color:white;
+text-align:center;
+}
+
+/* texto */
+
+.texto{
+max-width:800px;
+margin:auto;
+font-size:20px;
+line-height:1.6;
+}
+
+/* corazones */
+
+.heart{
+position:absolute;
+color:white;
+font-size:25px;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+
+0%{
+transform:translateY(-10vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+}
+
+/* decoración */
+
+.flor{
+position:absolute;
+bottom:0;
+font-size:70px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="inicio">
+
+<h1>Tengo algo para ti 💛</h1>
+
+<button onclick="abrir()">Abrir</button>
+
+</div>
+
+
+<div id="carta">
+
+<div class="texto">
+
+<h1>Para mi mejor amiga 💛</h1>
+
+<p>
+
+Eres una de las personas más importantes que tengo en mi vida.
+
+</p>
+
+<p>
+
+Gracias por estar conmigo en mis mejores y peores momentos,
+por escucharme, por entenderme y por nunca dejarme solo.
+
+</p>
+
+<p>
+
+Contigo todo es más bonito, más fácil y más divertido.
+
+</p>
+
+<p>
+
+Nuestra amistad es algo que valoro muchísimo y nunca quiero perder.
+
+</p>
+
+<p>
+
+Te quiero muchísimo 💛
+
+</p>
+
+</div>
+
+<div class="flor" style="left:10%">🌸</div>
+<div class="flor" style="right:10%">🌸</div>
+
+</div>
+
+<script>
+
+function abrir(){
+
+document.getElementById("inicio").style.display="none";
+
+document.getElementById("carta").style.display="block";
+
+}
+
+/* corazones cayendo */
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💛";
+
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},5000);
+
+},300);
+
+</script>
+
+</body>
+</html>
